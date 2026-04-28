@@ -50,11 +50,6 @@ class FooterColumnCountMismatchError(ColumnCountMismatchError):
         self.expected_columns = expected_columns
         super().__init__(self._message())
 
-    def _message(self) -> str:
-        return (
-            f"Footer column count mismatch: {len(self.footer)} columns "
-            f"found, expected {self.expected_columns}."
-        )
 
 
 class BodyColumnCountMismatchError(ColumnCountMismatchError):
@@ -79,11 +74,6 @@ class BodyColumnCountMismatchError(ColumnCountMismatchError):
         )
         super().__init__(self._message())
 
-    def _message(self) -> str:
-        return (
-            f"Body column count mismatch: A row with {len(self.first_invalid_row)} "
-            f"columns was found, expected {self.expected_columns}."
-        )
 
 
 class AlignmentCountMismatchError(ColumnCountMismatchError):
@@ -103,11 +93,6 @@ class AlignmentCountMismatchError(ColumnCountMismatchError):
         self.expected_columns = expected_columns
         super().__init__(self._message())
 
-    def _message(self) -> str:
-        return (
-            f"Alignment count mismatch: {len(self.alignments)} alignments "
-            f"found, expected {self.expected_columns}."
-        )
 
 
 class ColumnWidthsCountMismatchError(ColumnCountMismatchError):
@@ -127,11 +112,6 @@ class ColumnWidthsCountMismatchError(ColumnCountMismatchError):
         self.expected_columns = expected_columns
         super().__init__(self._message())
 
-    def _message(self) -> str:
-        return (
-            f"Column widths count mismatch: {len(self.column_widths)} column widths "
-            f"found, expected {self.expected_columns}."
-        )
 
 
 class NoHeaderBodyOrFooterError(TableOptionError):
@@ -143,8 +123,6 @@ class NoHeaderBodyOrFooterError(TableOptionError):
     def __init__(self):
         super().__init__(self._message())
 
-    def _message(self) -> str:
-        return "At least one of header, body or footer must be provided."
 
 
 class InvalidCellPaddingError(TableOptionError):
@@ -160,11 +138,6 @@ class InvalidCellPaddingError(TableOptionError):
         self.padding = padding
         super().__init__(self._message())
 
-    def _message(self) -> str:
-        return (
-            f"Invalid cell padding: The cell padding provided was {self.padding} "
-            f"but it must be a non-negative integer."
-        )
 
 
 class ColumnWidthTooSmallError(TableOptionError):
@@ -185,12 +158,6 @@ class ColumnWidthTooSmallError(TableOptionError):
         self.min_width = min_width
         super().__init__(self._message())
 
-    def _message(self) -> str:
-        return (
-            f"Column width too small: The column width for index {self.column_index} "
-            f"of `column_widths` is {self.column_width}, but the minimum width "
-            f"required to display the content is {self.min_width}."
-        )
 
 
 class InvalidColumnWidthError(ColumnWidthTooSmallError):
@@ -199,12 +166,6 @@ class InvalidColumnWidthError(ColumnWidthTooSmallError):
     This class is a subclass of :class:`ColumnWidthTooSmallError`.
     """
 
-    def _message(self) -> str:
-        return (
-            f"Invalid column width: The column width for index {self.column_index} "
-            f"of `column_widths` is {self.column_width}, but the column width "
-            f"must be a positive integer."
-        )
 
 
 class InvalidAlignmentError(TableOptionError):
@@ -220,11 +181,6 @@ class InvalidAlignmentError(TableOptionError):
         self.alignment = alignment
         super().__init__(self._message())
 
-    def _message(self) -> str:
-        return (
-            f"Invalid alignment: {self.alignment!r} is not a valid alignment. "
-            f"Valid alignments are: {', '.join(a.__repr__() for a in Alignment)}"
-        )
 
 
 class TableStyleTooLongError(Table2AsciiError, ValueError):
@@ -244,11 +200,6 @@ class TableStyleTooLongError(Table2AsciiError, ValueError):
         self.max_characters = max_characters
         super().__init__(self._message())
 
-    def _message(self) -> str:
-        return (
-            f"Too many characters for table style: {len(self.string)} characters "
-            f"found, but the maximum number of characters allowed is {self.max_characters}."
-        )
 
 
 class TableStyleTooShortWarning(UserWarning):
@@ -270,9 +221,3 @@ class TableStyleTooShortWarning(UserWarning):
         self.max_characters = max_characters
         super().__init__(self._message())
 
-    def _message(self) -> str:
-        return (
-            f"Too few characters for table style: {len(self.string)} characters "
-            f"found, but table styles can accept {self.max_characters} characters. "
-            f"Missing characters will be replaced with spaces."
-        )

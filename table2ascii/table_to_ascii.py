@@ -95,13 +95,7 @@ class TableToAscii:
         Returns:
             The number of columns in the table
         """
-        if self.__header:
-            return len(self.__header)
-        if self.__footer:
-            return len(self.__footer)
-        if self.__body and len(self.__body) > 0:
-            return len(self.__body[0])
-        return 0
+        pass
 
     def __determine_alignments(
         self,
@@ -118,17 +112,7 @@ class TableToAscii:
         Returns:
             The alignments for each column in the table
         """
-        alignments = user_alignments if user_alignments is not None else default
-
-        # if alignments is a single Alignment, convert it to a list of that Alignment
-        if isinstance(alignments, Alignment):
-            alignments = [alignments] * self.__columns
-
-        # check if alignments specified have a different number of columns
-        if len(alignments) != self.__columns:
-            raise AlignmentCountMismatchError(alignments, self.__columns)
-
-        return list(alignments)
+        pass
 
     def __widest_line(self, value: SupportsStr) -> int:
         """Returns the width of the longest line in a multi-line string"""
@@ -142,26 +126,7 @@ class TableToAscii:
         Returns:
             The minimum number of characters needed for each column
         """
-
-        def get_column_width(row: Sequence[SupportsStr], column: int) -> int:
-            """Get the width of a cell in a column"""
-            value = row[column]
-            next_value = row[column + 1] if column < self.__columns - 1 else None
-            if value is Merge.LEFT or next_value is Merge.LEFT:
-                return 0
-            return self.__widest_line(value)
-
-        column_widths = []
-        # get the width necessary for each column
-        for i in range(self.__columns):
-            # number of characters in column of i of header, each body row, and footer
-            header_size = get_column_width(self.__header, i) if self.__header else 0
-            body_size = max(get_column_width(row, i) for row in self.__body) if self.__body else 0
-            footer_size = get_column_width(self.__footer, i) if self.__footer else 0
-            min_text_width = max(header_size, body_size, footer_size, self.__decimal_widths[i])
-            # get the max and add 2 for padding each side with a space depending on cell padding
-            column_widths.append(min_text_width + self.__cell_padding * 2)
-        return column_widths
+        pass
 
     def __calculate_decimal_widths_and_positions(self) -> tuple[list[int], list[int]]:
         """Calculate the positions of the decimal points for decimal alignment.
@@ -170,33 +135,7 @@ class TableToAscii:
             A tuple of the widths of the decimal numbers in each column
             and the positions of the decimal points in each column
         """
-        decimal_widths: list[int] = [0] * self.__columns
-        decimal_positions: list[int] = [0] * self.__columns
-        for i in range(self.__columns):
-            # skip if the column is not decimal aligned
-            if self.__number_alignments[i] != Alignment.DECIMAL:
-                continue
-            # list all values in the i-th column of header, body, and footer
-            values = [str(self.__header[i])] if self.__header else []
-            values += [str(row[i]) for row in self.__body] if self.__body else []
-            values += [str(self.__footer[i])] if self.__footer else []
-            # filter out values that are not numbers and split at the decimal point
-            split_values = [
-                self.__split_decimal(value) for value in values if self.__is_number(value)
-            ]
-            # skip if there are no decimal values
-            if len(split_values) == 0:
-                continue
-            # get the max number of digits before and after the decimal point
-            max_before_decimal = max(self.__str_width(parts[0]) for parts in split_values)
-            max_after_decimal = max(self.__str_width(parts[1]) for parts in split_values)
-            # add 1 for the decimal point if there are any decimal point values
-            has_decimal = any(self.__is_number(value) and "." in value for value in values)
-            # store the total width of the decimal numbers in the column
-            decimal_widths[i] = max_before_decimal + max_after_decimal + int(has_decimal)
-            # store the max digits before the decimal point for decimal alignment
-            decimal_positions[i] = max_before_decimal
-        return decimal_widths, decimal_positions
+        pass
 
     def __calculate_column_widths(
         self, user_column_widths: Sequence[int | None] | None
@@ -209,34 +148,11 @@ class TableToAscii:
         Returns:
             The width of each column in the table
         """
-        column_widths = self.__auto_column_widths()
-        if user_column_widths:
-            # check that the right number of columns were specified
-            if len(user_column_widths) != self.__columns:
-                raise ColumnWidthsCountMismatchError(user_column_widths, self.__columns)
-            # check that each column is at least as large as the minimum size
-            for i in range(len(user_column_widths)):
-                option = user_column_widths[i]
-                minimum = column_widths[i]
-                if option is None:
-                    option = minimum
-                elif option < 0:
-                    raise InvalidColumnWidthError(i, option)
-                elif option < minimum:
-                    raise ColumnWidthTooSmallError(i, option, minimum)
-                column_widths[i] = option
-        return column_widths
+        pass
 
     def __fix_rows_beginning_with_merge(self) -> None:
         """Fix rows that begin with Merge.LEFT by replacing the cell with an empty string."""
-        if self.__body:
-            for row_index, row in enumerate(self.__body):
-                if row and row[0] == Merge.LEFT:
-                    self.__body[row_index][0] = ""
-        if self.__header and self.__header[0] == Merge.LEFT:
-            self.__header[0] = ""
-        if self.__footer and self.__footer[0] == Merge.LEFT:
-            self.__footer[0] = ""
+        pass
 
     def __pad(self, cell_value: SupportsStr, width: int, col_index: int) -> str:
         """Pad a string of text to a given width with specified alignment
